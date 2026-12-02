@@ -28,10 +28,16 @@ scrape_configs:
       - json:
           expressions:
             level: level
-            msg: msg
             time: time
+            method: method
+            status: status
+      # Only low-cardinality fields become labels. path, request_id,
+      # client_ip, query etc. stay in the line; use `| json` in LogQL.
+      # Non-request lines (jobs, mail worker) simply have no method/status.
       - labels:
           level:
+          method:
+          status:
       - timestamp:
           source: time
           # slog's JSONHandler emits RFC3339Nano, not plain RFC3339
